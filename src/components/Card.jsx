@@ -1,40 +1,58 @@
-import React from 'react'
-import { FileText, Download, X } from 'lucide-react';
-import { motion } from "motion/react"
+import React from "react";
+import { FileText, Download, X } from "lucide-react";
+import { motion } from "motion/react";
 
 function Card({ data, reference }) {
+    // Map of allowed Tailwind classes for tag colors
+    const tagColors = {
+        green: "bg-green-600",
+        blue: "bg-blue-600",
+        red: "bg-red-600",
+        yellow: "bg-yellow-600",
+    };
+
     return (
-        <motion.div drag dragConstraints={reference} whileHover={{
-            scale: 1.1,
+        <motion.div
+            drag
+            dragConstraints={reference}
+            whileHover={{ scale: 1.05 }}
+            dragElastic={0.5}
+            dragTransition={{ bounceStiffness: 100, bounceDamping: 10 }}
+            className="relative w-64 h-80 rounded-3xl bg-gradient-to-br from-zinc-900 to-zinc-800 text-white px-6 py-8 shadow-xl hover:shadow-2xl transition"
+        >
+            {/* Header */}
+            <div className="flex items-center gap-2">
+                <FileText size={22} />
+                <span className="text-sm opacity-70">Document</span>
+            </div>
 
-        }} dragElastic={0.5} dragTransition={{bounceStiffness: 100, bounceDamping: 10}} className='relative w-60 h-72 rounded-[30px] bg-zinc-900/90 text-white  px-8 py-10 overflow-hidden'>
+            {/* Description */}
+            <p className="text-base mt-5 font-semibold leading-tight">{data.desc}</p>
 
-            <FileText />
-            <p className='text-sm leading-tight mt-5 font-semibold'>{data.desc}</p>
-            <div className='footer absolute bottom-0 w-full  left-0'>
-                <div className='flex items-center justify-between px-8 py-3 mb-1'>
-                    <h5>{data.filesize}</h5>
-                    <span className='w-7 h-7 bg-zinc-600 rounded-full flex items-center justify-center'>
-                        {data.close ? <X /> : <Download size={20} color='#fff' />}
+            {/* Footer */}
+            <div className="footer absolute bottom-0 w-full left-0">
+                {/* File info & button */}
+                <div className="flex items-center justify-between px-6 py-3 border-t border-white/10">
+                    <h5 className="text-sm opacity-80">{data.filesize}</h5>
+                    <span className="w-8 h-8 bg-zinc-700 rounded-full flex items-center justify-center hover:bg-zinc-600 transition">
+                        {data.close ? <X /> : <Download size={18} />}
                     </span>
                 </div>
 
-                {
-                    data.tag.isOpen && <div className='tag w-full py-4 bg-green-600 flex items-center justify-center cursor-pointer'>
-                        <h3 className='text-sm font-semibold'>{data.tag.tegTitle}</h3>
-                    </div>
-                }
-
-                {/* <div className='tag w-full py-4 bg-green-600 flex items-center justify-center'>
-                    <h3 className='text-sm font-semibold'>Download Now</h3>
-                </div> */}
-
-
+                {/* Tag */}
+                <div
+                    className={`w-full py-3 flex items-center justify-center cursor-pointer hover:opacity-90 transition
+    ${data.tag.tagColor === "green" && "bg-green-600"}
+    ${data.tag.tagColor === "blue" && "bg-blue-600"}
+    ${data.tag.tagColor === "red" && "bg-red-600"}
+    ${data.tag.tagColor === "yellow" && "bg-yellow-600"}
+  `}
+                >
+                    <h3 className="text-sm font-semibold">{data.tag.tagTitle}</h3>
+                </div>
             </div>
-
-
         </motion.div>
-    )
+    );
 }
 
-export default Card
+export default Card;
