@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+*{
+  font-family: 'Gilroy';
+}
+
+::selection{
+ 
+  color: yellow;
+  background-color: black;
+}
