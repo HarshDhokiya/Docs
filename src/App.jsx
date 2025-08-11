@@ -1,5 +1,3 @@
-
-
 import React from 'react'
 import Background from './components/background'
 import Foreground from './components/Forgorund'
