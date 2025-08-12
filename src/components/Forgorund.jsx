@@ -47,7 +47,7 @@ function Foreground() {
   };
 
   return (
-    <div className="fixed top-0 left-0 z-[3] w-full h-full flex flex-col p-6 gap-6">
+    <div className="fixed top-0 left-0 z-[3] w-full h-screen flex flex-col p-6 gap-6">
       {/* Modern form */}
       <form
         onSubmit={handleSubmit}
@@ -139,7 +139,7 @@ function Foreground() {
         className="flex gap-5 flex-wrap overflow-auto p-2 scrollbar-hide"
       >
         {cards.map((item) => (
-          <Card key={item.id} data={item} reference={ref} />
+          <Card  data={item} reference={ref} />
         ))}
       </div>
     </div>
